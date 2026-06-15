@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="stage" aria-label="キャラクター">
+      <div class="sun"></div>
+      <div class="hills"></div>
+      <div class="character-wrap">
+        <div class="character-card">
+          <img class="character-image" src="assets/eevee.png" alt="eevee">
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div>
+        <h1 class="title">Voice Buddy</h1>
+        <p class="subtitle">話しかけると、キャラクターが聞き取り結果を表示して返事をします。短い日本語・英語のフレーズで試せます。</p>
+      </div>
+
+      <div class="speech" aria-live="polite">
+        <div class="status-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">準備できました</span>
+        </div>
+        <p class="result" id="replyText">マイクボタンを押して話しかけてね。</p>
+        <div class="interim" id="heardText"></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" id="listenButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <path d="M12 19v3"></path>
+          </svg>
+          聞き取り開始
+        </button>
+        <button class="secondary" id="stopButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          </svg>
+          停止
+        </button>
+        <button class="secondary" id="speakButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+          </svg>
+        返事を読む
+        </button>
+      </div>
+
+      <section class="diagnostics" aria-label="マイク診断">
+        <p class="diagnostic-line" id="diagnosticText">診断: 読み込み中です</p>
+        <p class="diagnostic-line" id="deviceText">入力: 未確認</p>
+        <p class="diagnostic-line" id="levelText">音量: 未確認</p>
+        <div class="meter" aria-hidden="true">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <button class="secondary" id="micTestButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <path d="M12 19v3"></path>
+          </svg>
+          マイク入力テスト
+        </button>
+      </section>
+
+      <div class="settings">
+        <label class="field">
+          認識する言語
+          <select id="languageSelect">
+            <option value="ja-JP">日本語</option>
+            <option value="en-US">English</option>
+            <option value="ko-KR">한국어</option>
+            <option value="zh-CN">中文</option>
+          </select>
+        </label>
+        <label class="field">
+          キャラクターの性格
+          <select id="moodSelect">
+            <option value="friendly">やさしい</option>
+            <option value="cheerful">元気</option>
+            <option value="coach">コーチ</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="fallback" id="fallback">
+        このブラウザでは音声認識が使えない可能性があります。ChromeまたはEdgeで開いてください。
+      </div>
+
+      <section class="history" aria-label="会話履歴">
+        <p class="history-title">最近聞き取った言葉</p>
+        <ul class="history-list" id="historyList">
+          <li>ここに会話が残ります</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
